@@ -4,7 +4,7 @@ import re
 # A price at the end of a line, e.g. "$12.50", "12,50" or "-3.00"
 PRICE_AT_END = re.compile(r"(-?)\s*\$?\s*(-?)(\d{1,5})[.,](\d{2})\s*[A-Z*]?$")
 # A leading quantity, e.g. "2 x Flat White" or "2 Flat White"
-QUANTITY = re.compile(r"^(\d{1,2})\s*[xX@]?\s+(?=\D)")
+QUANTITY = re.compile(r"^(\d{1,2})(?:\s*[xX@]\s*|\s+)(?=\D)")
 # Lines that carry a price but are not something a person ordered
 IGNORED = re.compile(
     r"\b(sub\s*-?total|total|gst|tax invoice|change|cash|eftpos|visa|mastercard|amex|card|"

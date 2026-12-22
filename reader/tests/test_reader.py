@@ -49,3 +49,8 @@ def test_reads_a_picture_of_a_receipt():
 
 def test_refuses_a_file_that_is_not_a_photo():
     assert TestClient(app).post("/read", content=b"hello").status_code == 415
+
+
+def test_quantity_without_spaces():
+    receipt = parse_receipt("2xFlat White 11.00")
+    assert receipt["items"] == [{"name": "Flat White", "cents": 550}] * 2
