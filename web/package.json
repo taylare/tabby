@@ -1,8 +1,8 @@
 {
-  "name": "dibs",
+  "name": "tabby",
   "version": "1.0.0",
   "private": true,
-  "description": "Split a receipt by calling dibs on what you had",
+  "description": "Split a receipt and see who owes what on the tab",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

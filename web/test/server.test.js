@@ -9,7 +9,7 @@ const { createApp } = require('../server');
 const { createStore } = require('../rooms');
 
 test('a photo becomes a bill two people can split', async (t) => {
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'dibs-')), 'rooms.json');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'tabby-')), 'rooms.json');
   const read = async () => ({ items: [{ name: 'Pizza', cents: 2000 }], extras_cents: 200, total_cents: 2200 });
   const server = createApp({ store: createStore(file), read }).listen(0);
   t.after(() => server.close());

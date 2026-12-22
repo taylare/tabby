@@ -108,7 +108,7 @@ function createApp({ store = createStore(DATA_FILE), read = readReceipt } = {}) 
 }
 
 if (require.main === module) {
-  createApp().listen(PORT, '127.0.0.1', () => console.log(`Dibs is on http://127.0.0.1:${PORT}`));
+  createApp().listen(PORT, '127.0.0.1', () => console.log(`Tabby is on http://127.0.0.1:${PORT}`));
 }
 
 module.exports = { createApp };
