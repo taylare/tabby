@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabby: split the bill</title>
+  <link rel="icon" href="/tabby.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/tabby.css">
+</head>
+<body>
+  <header class="top">
+    <a href="/" class="brand"><img src="/tabby.svg" alt="" width="44" height="41">Tabby</a>
+    <button id="share" class="quiet" hidden>Copy table link</button>
+  </header>
+
+  <!-- Start screen: make a new bill -->
+  <main id="home" hidden>
+    <h1>Who had what?</h1>
+    <p class="lead">Snap the receipt, pass the link around the table, and everyone taps what they ate.</p>
+    <label class="button main" for="photo">Photograph the receipt</label>
+    <input id="photo" type="file" accept="image/*" class="offscreen">
+    <button id="manual" class="quiet">Type the items in instead</button>
+    <p id="reading" class="reading" role="status" hidden><img src="/tabby.svg" alt="" width="64" height="60">Reading your receipt…</p>
+  </main>
+
+  <!-- A bill that the table is splitting -->
+  <main id="room" hidden>
+    <form id="join" class="card">
+      <label for="name">What's your name?</label>
+      <div class="row"><input id="name" maxlength="20" autocomplete="given-name" required><button class="button">Sit down</button></div>
+      <div id="seated" class="chips"></div>
+    </form>
+
+    <section class="receipt" aria-label="Receipt">
+      <p id="hint" class="hint"></p>
+      <ul id="items"></ul>
+      <form id="add" class="row">
+        <input id="item-name" placeholder="Add an item" maxlength="60" aria-label="Item name" required>
+        <input id="item-price" placeholder="0.00" inputmode="decimal" aria-label="Item price" class="price" required>
+        <button class="quiet">Add</button>
+      </form>
+      <form id="extras-form" class="row extras">
+        <label for="extras">Surcharge, tip or discount</label>
+        <input id="extras" inputmode="decimal" class="price" placeholder="0.00">
+      </form>
+      <p class="total"><span>Total</span><strong id="total"></strong></p>
+      <p id="mismatch" class="warning" hidden></p>
+      <p id="stamp" class="stamp" hidden>All sorted</p>
+    </section>
+
+    <section class="card">
+      <h2>The tab</h2>
+      <ul id="owes"></ul>
+    </section>
+
+    <div id="mine" class="mine" hidden><span>Your share</span><strong id="my-total"></strong></div>
+  </main>
+
+  <p id="toast" class="toast" role="alert" hidden></p>
+  <script src="/tabby.js"></script>
+</body>
+</html>
